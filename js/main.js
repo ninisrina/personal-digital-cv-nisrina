@@ -343,11 +343,11 @@
   function renderProjects() {
     if (!projGrid) return;
     projGrid.innerHTML = D.projects.map((p, i) => `
-      <article class="proj-card sz-${esc(p.size)} tone-${esc(p.tone)}" data-cat="${esc(p.category)}" data-id="${esc(p.id)}" data-reveal style="--d:${(i % 3) * 0.08}s">
-        <div class="proj-thumb">${projThumb(p)}</div>
+      <article class="proj-card sz-${esc(p.size)} tone-${esc(p.tone)}${p.images && p.images[0] ? " has-photo" : ""}" data-cat="${esc(p.category)}" data-id="${esc(p.id)}" data-reveal style="--d:${(i % 3) * 0.08}s">
+        <div class="proj-thumb"${p.pos ? ` style="--pos:${esc(p.pos)}"` : ""}>${projThumb(p)}</div>
         <span class="proj-num">0${i + 1}</span>
         <div class="proj-body">
-          <div class="proj-top"><span class="proj-cat">${esc(p.catLabel)}</span><span class="proj-year">${esc(p.year)}</span></div>
+          <div class="proj-top"><span class="proj-cat">${esc(p.catLabel)}</span><span class="proj-year">${esc(p.year)}</span>${p.images && p.images.length > 1 ? `<span class="proj-count">${icon("camera")}${p.images.length}</span>` : ""}</div>
           <h3>${esc(p.title)}</h3>
           <p class="proj-sum">${esc(p.summary)}</p>
           <div class="pill-row">${p.tags.slice(0, 4).map((t) => `<span class="pill">${esc(t)}</span>`).join("")}</div>
@@ -359,7 +359,7 @@
     const p = D.projects.find((x) => x.id === id);
     if (!p) return;
     $("#detail-hero").innerHTML = p.images && p.images[0]
-      ? `<img src="${esc(p.images[0])}" alt="${esc(p.title)}" />`
+      ? `<img src="${esc(p.images[0])}" alt="${esc(p.title)}"${p.heroPos ? ` style="--pos:${esc(p.heroPos)}"` : ""} />`
       : `<div class="proj-art tone-${esc(p.tone)}"><span class="ring r1"></span><span class="ring r2"></span>${icon(p.icon || "layers", "big-ic")}</div>`;
     $("#detail-kicker").textContent = `${p.catLabel} · ${p.year}`;
     $("#detail-title").textContent = p.title;
@@ -397,10 +397,13 @@
     if (!certGrid) return;
     certGrid.innerHTML = D.certificates.map((c, i) => `
       <button type="button" class="cert-card ct-${i % 4}${c.image ? " has-img" : ""}" data-cat="${esc(c.group)}" data-i="${i}" data-reveal style="--d:${(i % 4) * 0.07}s" aria-label="Lihat ${esc(c.title)}">
-        ${c.image ? `<img class="cert-thumb" src="${esc(c.image)}" alt="" loading="lazy" />` : ""}
-        <span class="cert-ic">${icon(c.icon || "award")}</span>
+        ${c.image
+          ? `<span class="cert-media"><img class="cert-thumb" src="${esc(c.image)}" alt="" loading="lazy" /><span class="cert-ic">${icon(c.icon || "award")}</span></span>
+        <span class="cert-body"><span class="cert-t">${esc(c.title)}</span>
+        <span class="cert-i"><span>${esc(c.issuer)}${c.year ? " · " + esc(c.year) : ""}</span><span class="zoom">${icon("zoom")}</span></span></span>`
+          : `<span class="cert-ic">${icon(c.icon || "award")}</span>
         <span class="cert-t">${esc(c.title)}</span>
-        <span class="cert-i"><span>${esc(c.issuer)}${c.year ? " · " + esc(c.year) : ""}</span><span class="zoom">${icon("zoom")}</span></span>
+        <span class="cert-i"><span>${esc(c.issuer)}${c.year ? " · " + esc(c.year) : ""}</span><span class="zoom">${icon("zoom")}</span></span>`}
       </button>`).join("");
     certGrid.addEventListener("click", (e) => {
       const card = e.target.closest(".cert-card");
@@ -414,12 +417,20 @@
     });
   }
 
+  /* ------------------------------------------------- Timeline photo strips */
+  $$(".tl-photos").forEach((wrap) => {
+    const btns = $$("button", wrap);
+    btns.forEach((b, i) => b.addEventListener("click", () => {
+      openLightbox(btns.map((x) => ({ img: x.dataset.src, title: x.dataset.title || "", sub: x.dataset.sub || "", kicker: "Dokumentasi" })), i);
+    }));
+  });
+
   /* --------------------------------------------------------------- Gallery */
   const galGrid = $("#gallery-grid");
   function renderGallery() {
     if (!galGrid) return;
     galGrid.innerHTML = D.gallery.map((g, i) => `
-      <button type="button" class="g-item sh-${esc(g.shape)} tone-${esc(g.tone)}${g.img ? "" : " has-card"}" data-i="${i}" data-reveal style="--d:${(i % 3) * 0.08}s" aria-label="Perbesar: ${esc(g.caption)}">
+      <button type="button" class="g-item sh-${esc(g.shape)} tone-${esc(g.tone)}${g.img ? "" : " has-card"}" data-i="${i}" data-reveal style="--d:${(i % 3) * 0.08}s" aria-label="Perbesar: ${esc(g.caption)}"${g.pos ? ` style="--pos:${esc(g.pos)}"` : ""}>
         ${g.img
           ? `<img src="${esc(g.img)}" alt="${esc(g.caption)}" loading="lazy" />`
           : `<span class="g-card"><span class="g-year">${esc(g.year)}</span>${icon(g.icon || "camera", "g-ic")}</span>`}

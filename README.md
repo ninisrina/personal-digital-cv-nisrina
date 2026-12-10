@@ -17,8 +17,8 @@ Portofolio pribadi **Nisrina Izdihar**, mahasiswa Sarjana Terapan Teknik Telekom
 | **Education** | Politeknik Negeri Semarang (IPK 3,50) dan SMA Negeri 15 Semarang |
 | **Skills** | Networking, Broadcast & Media, Soft Skills, Bahasa |
 | **Experience** | Indosat (IT Network), Polytechnic Computer Club, Polines TV, PCC Class & Training, World Clean Up Day |
-| **Projects** | BRINathon 2026, Implementasi LAN Indosat, Seminar Nasional Techcomfest 2025, PCC Training, Siaran Wisuda 2025, Subnet Lab |
-| **Achievements & Certificates** | Peringkat 8 BRINathon 2026, Finalis Duta Baca Semarang 2026, 10 sertifikat/kegiatan |
+| **Projects** | BRINathon 2026, Implementasi LAN Indosat, Seminar Nasional Techcomfest 2026, PCC Training, Siaran Wisuda 2025, Subnet Lab |
+| **Achievements & Certificates** | Peringkat 8 BRINathon 2026, Finalis Duta Baca Semarang 2026, 10 sertifikat lengkap dengan foto (klik untuk memperbesar) |
 | **Gallery** | Masonry + lightbox |
 | **Contact** | Email (salin/kirim), lokasi, unduh CV, form pesan via `mailto` |
 
@@ -49,8 +49,8 @@ Portofolio pribadi **Nisrina Izdihar**, mahasiswa Sarjana Terapan Teknik Telekom
 │   ├── profile-full.jpg         # foto penuh (galeri)
 │   ├── avatar.jpg
 │   ├── CV_Nisrina_Izdihar.pdf   # file untuk tombol Download CV
-│   ├── certificates/            # taruh scan sertifikat di sini
-│   └── gallery/                 # taruh foto dokumentasi di sini
+│   ├── certificates/            # 10 foto sertifikat (BRIN, Techcomfest, Indosat, CCNA, dll.)
+│   └── gallery/                 # 8 foto kegiatan untuk galeri "Potongan Momen"
 ├── css/style.css
 ├── js/
 │   ├── data.js                  # ← SUMBER DATA: proyek, sertifikat, galeri, link sosial
